@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14251e"><title>لوحة صاحب المحل | ORIGINAL</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">O</span><span><b>ORIGINAL</b><small>لوحة إدارة المتجر</small></span></a><div class="head-actions"><a class="back-link" href="index.html">عرض الموقع ←</a></div></header>
+<main class="dashboard">
+ <section class="dash-welcome"><div><span class="eyebrow">STORE MANAGEMENT</span><h1>إدارة <em>المتجر</em></h1><p>أضف منتجاتك، حدّث أسعارك، وتحكم بصور وتفاصيل المنتجات.</p></div><div class="demo-pill">وضع تجريبي</div></section>
+ <div class="dash-warning">هذه لوحة تجريبية تعمل على هذا المتصفح فقط. التغييرات لا تنتقل إلى أجهزة الزبائن أو إلى GitHub قبل ربط المنصة بقاعدة بيانات حقيقية.</div>
+ <section class="dash-panel">
+  <div class="panel-heading"><div><span class="eyebrow">YOUR STORE</span><h2>بيانات المحل</h2></div></div>
+  <div class="store-settings"><label>اختر المحل<select id="storeSelect"></select></label><label>اسم المحل<input id="storeName" maxlength="70"></label><label class="wide">وصف المحل<textarea id="storeDescription" rows="2" maxlength="240"></textarea></label><button id="saveStore" class="gold-btn">حفظ بيانات المحل</button></div>
+ </section>
+ <section class="dash-panel">
+  <div class="panel-heading"><div><span class="eyebrow">PRODUCT MANAGEMENT</span><h2 id="formTitle">إضافة منتج جديد</h2></div><span class="product-total" id="productTotal"></span></div>
+  <form id="productForm" class="product-form">
+   <input type="hidden" id="editId">
+   <label>اسم المنتج<input id="pName" required maxlength="90" placeholder="مثلاً: ساعة كلاسيكية"></label>
+   <label>القسم<input id="pCategory" required maxlength="50" placeholder="مثلاً: ساعات"></label>
+   <label>السعر بالدينار العراقي<input id="pPrice" type="number" min="1" required placeholder="85000"></label>
+   <label>التقييم التجريبي<select id="pRating"><option value="5.0">5 نجوم</option><option value="4.9">4.9 نجوم</option><option value="4.8" selected>4.8 نجوم</option><option value="4.7">4.7 نجوم</option><option value="4.5">4.5 نجوم</option></select></label>
+   <label class="wide">وصف المنتج<textarea id="pDescription" rows="3" required placeholder="اكتب وصفاً واضحاً للمنتج..."></textarea></label>
+   <label class="wide">مواصفات المنتج <small>اكتب كل مواصفة في سطر مستقل</small><textarea id="pFeatures" rows="3" placeholder="تصميم أنيق&#10;جودة عالية&#10;مناسب للإهداء"></textarea></label>
+   <label class="wide">صور المنتج <small>اختر صورة رئيسية وصوراً إضافية (حتى 4 صور)</small><input id="pImages" type="file" accept="image/*" multiple><div id="imagePreview" class="image-preview"></div></label>
+   <div class="form-actions"><button class="gold-btn" type="submit" id="submitProduct">إضافة المنتج</button><button type="button" class="plain-btn" id="cancelEdit" hidden>إلغاء التعديل</button></div>
+  </form>
+ </section>
+ <section class="dash-panel">
+  <div class="panel-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>منتجات المحل</h2></div></div>
+  <div id="manageProducts" class="manage-grid"></div>
+ </section>
+</main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">O</span><span><b>ORIGINAL</b><small>الأصالة تبدأ من هنا</small></span></a><small>© 2026 ORIGINAL</small></footer>
+<div class="toast" id="toast"></div><script src="app.js"></script><script src="dashboard.js"></script></body></html>
