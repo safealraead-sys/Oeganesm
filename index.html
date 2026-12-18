@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14251e"><title>ORIGINAL | متاجر مختارة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="index.html"><span class="brand-mark">O</span><span><b>ORIGINAL</b><small>الأصالة تبدأ من هنا</small></span></a>
+ <div class="head-actions"><button id="searchBtn" class="search-btn">⌕ <span>بحث</span></button><button id="cartOpen" class="cart-btn">السلة <i id="cartCount">0</i></button></div>
+</header>
+<main>
+ <section class="intro" id="home"><span class="eyebrow">تسوّق من متاجر مختارة بعناية</span><h1>كل متجر يحمل<br><em>حكايته الخاصة.</em></h1><p>اكتشف محلات ORIGINAL، تصفّح أعمالهم ومنتجاتهم، واختر ما يناسب ذوقك.</p><a href="#shops" class="gold-btn">اكتشف المتاجر <span>↓</span></a><div class="intro-mark">ORIGINAL <b>✦</b> IRAQ</div></section>
+ <section class="shops-section" id="shops">
+  <div class="section-title"><div><span class="eyebrow">OUR SELECTED STORES</span><h2>تصفّح <em>المحلات</em></h2><p>اضغط على صورة المحل لعرض منتجاته.</p></div><span class="store-count">متاجر مميزة</span></div>
+  <div class="shop-grid" id="shopGrid"></div>
+ </section>
+ <section class="promise"><span>O</span><div><b>ORIGINAL</b><p>وجهتك لاكتشاف المتاجر والمنتجات المميزة في مكان واحد.</p></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">O</span><span><b>ORIGINAL</b><small>الأصالة تبدأ من هنا</small></span></a><small>© 2026 ORIGINAL — جميع الحقوق محفوظة</small></footer>
+<div class="search-modal" id="searchModal"><div class="search-box"><button id="searchClose" class="close">✕</button><h3>ابحث عن متجر أو منتج</h3><input id="globalSearch" placeholder="اكتب اسم المتجر أو المنتج..."><div id="searchResults"></div></div></div>
+<div class="overlay" id="overlay"></div><aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><h3>سلة التسوق</h3><button id="cartClose">✕</button></div><div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div><span>المجموع</span><b id="cartTotal">0 د.ع</b></div><button class="gold-btn" id="checkout">متابعة الطلب</button><small>نسخة تجريبية للواجهة — لا يتم إرسال طلب حقيقي.</small></div></aside>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
