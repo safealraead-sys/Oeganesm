@@ -19,7 +19,24 @@ const stores=[
 ];
 const fmt=n=>new Intl.NumberFormat("ar-IQ").format(n)+" د.ع";
 let cart=JSON.parse(localStorage.getItem("originalCart")||"[]");
-function saveCart(){localStorage.setItem("originalCart",JSON.stringify(cart));renderCart();}
+function saveCart(){localStorage.setItem("originalCart",JSON.stringify(cart));
+const shopGrid=document.getElementById("shopGrid");
+if(shopGrid){
+  shopGrid.innerHTML=stores.map(s=>`
+    <a class="shop-card" href="shop.html?id=${s.id}">
+      <div class="shop-image">
+        <img src="${s.img}" alt="${s.name}" loading="lazy">
+        <span class="shop-type">${s.cat}</span>
+      </div>
+      <div class="shop-info">
+        <h3>${s.name}</h3>
+        <p>${s.tagline}</p>
+        <div class="shop-foot"><span>${s.products.length} منتجات تجريبية</span><span>زيارة المحل ←</span></div>
+      </div>
+    </a>`).join("");
+}
+
+renderCart();}
 function renderCart(){const count=cart.reduce((s,x)=>s+x.qty,0);document.querySelectorAll("#cartCount").forEach(x=>x.textContent=count);const items=document.getElementById("cartItems");if(items)items.innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><img src="${x.img}" alt=""><div><b>${x.name}</b><small>${fmt(x.price)} × ${x.qty}</small></div><button data-remove="${x.id}">حذف</button></div>`).join(""):'<p class="empty">سلتك فارغة حالياً.</p>';const total=cart.reduce((s,x)=>s+x.price*x.qty,0);const t=document.getElementById("cartTotal");if(t)t.textContent=fmt(total);}
 function showToast(s){const t=document.getElementById("toast");if(!t)return;t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 document.addEventListener("click",e=>{const rem=e.target.closest("[data-remove]");if(rem){cart=cart.filter(x=>x.id!==rem.dataset.remove);saveCart();}});
@@ -29,4 +46,21 @@ document.getElementById("checkout")?.addEventListener("click",()=>showToast(cart
 document.getElementById("searchBtn")?.addEventListener("click",()=>{document.getElementById("searchModal").classList.add("show");document.getElementById("globalSearch").focus()});
 document.getElementById("searchClose")?.addEventListener("click",()=>document.getElementById("searchModal").classList.remove("show"));
 document.getElementById("globalSearch")?.addEventListener("input",e=>{const q=e.target.value.trim();const out=document.getElementById("searchResults");if(!q){out.innerHTML="";return}let hits=[];stores.forEach(s=>{if(s.name.includes(q))hits.push(`<a href="shop.html?id=${s.id}">متجر: ${s.name}</a>`);s.products.forEach(p=>{if(p.name.includes(q))hits.push(`<a href="product.html?shop=${s.id}&product=${p.id}">منتج: ${p.name} — ${fmt(p.price)}</a>`)})});out.innerHTML=hits.join("")||"<small>لا توجد نتائج.</small>";});
+
+const shopGrid=document.getElementById("shopGrid");
+if(shopGrid){
+  shopGrid.innerHTML=stores.map(s=>`
+    <a class="shop-card" href="shop.html?id=${s.id}">
+      <div class="shop-image">
+        <img src="${s.img}" alt="${s.name}" loading="lazy">
+        <span class="shop-type">${s.cat}</span>
+      </div>
+      <div class="shop-info">
+        <h3>${s.name}</h3>
+        <p>${s.tagline}</p>
+        <div class="shop-foot"><span>${s.products.length} منتجات تجريبية</span><span>زيارة المحل ←</span></div>
+      </div>
+    </a>`).join("");
+}
+
 renderCart();
