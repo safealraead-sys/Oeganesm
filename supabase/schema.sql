@@ -105,7 +105,9 @@ to authenticated
 using (id = auth.uid() or public.is_admin())
 with check ((id = auth.uid() and role = 'customer') or public.is_admin());
 
--- Profile updates are restricted by the policy above; SQL Editor owner can bootstrap the first admin.\n\ndrop policy if exists "Anyone can view active stores" on public.stores;
+-- Profile updates are restricted by the policy above; SQL Editor owner can bootstrap the first admin.
+
+drop policy if exists "Anyone can view active stores" on public.stores;
 create policy "Anyone can view active stores"
 on public.stores for select
 to anon, authenticated
