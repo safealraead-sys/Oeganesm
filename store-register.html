@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14251e"><title>افتح متجرك | ORIGINAL</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.register-wrap{max-width:850px;margin:45px auto 80px;padding:0 5%}.register-hero{background:var(--g);color:#fff;padding:30px 6%;margin-bottom:20px}.register-hero h1{margin:8px 0;font-size:34px}.register-hero p{color:#d0d8d0;font-size:13px;line-height:2}.register-panel{background:#fff;border:1px solid #eee9df;padding:25px}.register-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.register-form label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#526057}.register-form input,.register-form textarea{width:100%;border:1px solid #e5e1d8;padding:13px;background:#fcfbf8;color:#24372c;font:inherit;font-size:13px}.register-form .wide{grid-column:1/-1}.register-actions{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1;margin-top:8px}.register-actions button{border:0;cursor:pointer}.secondary-action{background:#eae6dc;color:#20392e;padding:14px 20px}.register-message{display:none;margin-top:18px;padding:14px;background:#edf5ed;color:#245b32;font-size:13px;line-height:1.9}.register-message.show{display:block}.register-note{font-size:11px;color:#888;line-height:1.9;margin-top:16px}@media(max-width:620px){.register-wrap{margin-top:25px}.register-panel{padding:17px}.register-form{grid-template-columns:1fr}.register-form .wide{grid-column:auto}.register-hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">O</span><span><b>ORIGINAL</b><small>الأصالة تبدأ من هنا</small></span></a><div class="head-actions"><a class="back-link" href="index.html">العودة للمتاجر</a></div></header>
+<main class="register-wrap">
+<section class="register-hero"><span class="eyebrow">BECOME A PARTNER</span><h1>افتح متجرك في <em style="color:var(--gold)">ORIGINAL</em></h1><p>أنشئ حسابك وقدّم بيانات محلك. بعد إرسال الطلب سيظهر للمدير للمراجعة، وعند الموافقة يتفعّل متجرك.</p></section>
+<section class="register-panel">
+<form id="storeRegisterForm" class="register-form">
+<label>اسم صاحب المحل<input id="ownerName" autocomplete="name" required maxlength="100"></label>
+<label>رقم الهاتف<input id="ownerPhone" type="tel" autocomplete="tel" required maxlength="30" placeholder="07xxxxxxxxx"></label>
+<label>البريد الإلكتروني<input id="ownerEmail" type="email" autocomplete="email" required></label>
+<label>كلمة المرور<input id="ownerPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+<label>اسم المحل<input id="storeName" required maxlength="100"></label>
+<label>نوع النشاط / القسم<input id="storeCategory" required maxlength="80" placeholder="ملابس، ساعات، إلكترونيات..."></label>
+<label class="wide">عنوان المحل والمنطقة<input id="storeAddress" required maxlength="220" placeholder="المحافظة، المنطقة، أقرب نقطة دالة"></label>
+<label class="wide">نبذة عن المحل<textarea id="storeDescription" rows="3" maxlength="700" placeholder="عرّف الزبائن بمتجرك..."></textarea></label>
+<div class="register-actions">
+<button class="gold-btn" type="submit" id="signupSubmit">إنشاء حساب وإرسال الطلب</button>
+<button class="secondary-action" type="button" id="loginSubmit">عندي حساب — دخول وإرسال الطلب</button>
+</div>
+</form>
+<div id="registerMessage" class="register-message" role="status"></div>
+<p class="register-note">ملاحظة: التسجيل بالبريد وكلمة المرور حالياً، ورقم الهاتف للتواصل. تفعيل تسجيل الدخول برمز SMS يحتاج إعداد مزوّد رسائل. لا تشارك كلمة مرورك مع أي شخص.</p>
+</section>
+</main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">O</span><span><b>ORIGINAL</b><small>الأصالة تبدأ من هنا</small></span></a><small>© 2026 ORIGINAL</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="store-register.js"></script>
+</body></html>
