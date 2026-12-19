@@ -103,28 +103,9 @@ create policy "Users can update own contact details"
 on public.profiles for update
 to authenticated
 using (id = auth.uid() or public.is_admin())
-with check (id = auth.uid() or public.is_admin());
+with check ((id = auth.uid() and role = 'customer') or public.is_admin());
 
--- Prevent users from promoting themselves to administrator.
-create or replace function public.protect_profile_role()
-returns trigger
-language plpgsql
-set search_path = public
-as $$
-begin
-  if not public.is_admin() and new.role is distinct from old.role then
-    raise exception 'Only an administrator can change account roles';
-  end if;
-  return new;
-end;
-$$;
-
-drop trigger if exists protect_profile_role_trigger on public.profiles;
-create trigger protect_profile_role_trigger
-before update on public.profiles
-for each row execute procedure public.protect_profile_role();
-
-drop policy if exists "Anyone can view active stores" on public.stores;
+-- Profile updates are restricted by the policy above; SQL Editor owner can bootstrap the first admin.\n\ndrop policy if exists "Anyone can view active stores" on public.stores;
 create policy "Anyone can view active stores"
 on public.stores for select
 to anon, authenticated
